@@ -1,0 +1,36 @@
+apiVersion: openslo.com/v1
+kind: SLO
+metadata:
+  annotations:
+    dash0.com/enabled: "true"
+  labels:
+    dash0.com/origin: productcatalogservice-availability
+    env: production
+    team: sre
+  name: productcatalogservice - availability
+spec:
+  budgetingMethod: Occurrences
+  description: 99% spans with no ERROR status code over last 28 days
+  indicator:
+    spec:
+      ratioMetric:
+        counter: true
+        good:
+          metricSource:
+            spec:
+              query: '{otel_metric_name = "dash0.spans", service_name = "productcatalogservice",
+                service_namespace = "opentelemetry-demo", otel_span_status_code !=
+                "ERROR"}'
+            type: Prometheus
+        total:
+          metricSource:
+            spec:
+              query: '{otel_metric_name = "dash0.spans", service_name = "productcatalogservice",
+                service_namespace = "opentelemetry-demo"}'
+            type: Prometheus
+  objectives:
+  - targetPercent: 99
+  service: opentelemetry-demo/productcatalogservice
+  timeWindow:
+  - duration: 28d
+    isRolling: true

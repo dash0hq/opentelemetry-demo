@@ -1,0 +1,36 @@
+apiVersion: openslo.com/v1
+kind: SLO
+metadata:
+  annotations:
+    dash0.com/enabled: "true"
+  labels:
+    dash0.com/origin: api-c39a1442-d8e4-405f-a960-ef59bc840e99
+    env: production
+    team: sre
+  name: productcatalog-rpc-error-rate
+spec:
+  budgetingMethod: Occurrences
+  description: 99% of productcatalogservice gRPC requests return status OK over a rolling
+    4 weeks. Burning budget means callers such as the frontend and checkout get errors.
+  indicator:
+    metadata:
+      name: productcatalog-rpc-error-rate-sli
+    spec:
+      ratioMetric:
+        good:
+          metricSource:
+            spec:
+              query: rpc_server_duration_milliseconds_count{service_name="productcatalogservice",
+                rpc_grpc_status_code="0"}
+            type: Prometheus
+        total:
+          metricSource:
+            spec:
+              query: rpc_server_duration_milliseconds_count{service_name="productcatalogservice"}
+            type: Prometheus
+  objectives:
+  - target: 0.99
+  service: opentelemetry-demo/productcatalogservice
+  timeWindow:
+  - duration: 4w
+    isRolling: true

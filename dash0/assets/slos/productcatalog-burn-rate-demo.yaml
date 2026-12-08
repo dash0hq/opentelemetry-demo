@@ -1,0 +1,36 @@
+apiVersion: openslo.com/v1
+kind: SLO
+metadata:
+  annotations:
+    dash0.com/enabled: "true"
+  labels:
+    dash0.com/origin: api-b98e0dd3-b480-493c-b8ad-824235f532ec
+    env: production
+    team: sre
+  name: productcatalog-burn-rate-demo
+spec:
+  budgetingMethod: Occurrences
+  description: Demo SLO tuned so baseline traffic is healthy, while injected failures
+    drive slow then fast burn.
+  indicator:
+    metadata:
+      name: productcatalog-burn-rate-demo-sli
+    spec:
+      ratioMetric:
+        good:
+          metricSource:
+            spec:
+              query: rpc_server_duration_milliseconds_count{service_name="productcatalogservice",
+                rpc_grpc_status_code="0"}
+            type: Prometheus
+        total:
+          metricSource:
+            spec:
+              query: rpc_server_duration_milliseconds_count{service_name="productcatalogservice"}
+            type: Prometheus
+  objectives:
+  - target: 0.985
+  service: opentelemetry-demo/productcatalogservice
+  timeWindow:
+  - duration: 28d
+    isRolling: true
