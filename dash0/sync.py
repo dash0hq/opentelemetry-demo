@@ -1,6 +1,10 @@
 #!/usr/bin/python
 # Copyright The OpenTelemetry Authors
 # SPDX-License-Identifier: Apache-2.0
+# /// script
+# requires-python = ">=3.12"
+# dependencies = ["PyYAML"]
+# ///
 """Reconcile a Dash0 organization with the asset definitions under dash0/assets/.
 
     sync.py validate          offline checks on the definitions, no API calls
