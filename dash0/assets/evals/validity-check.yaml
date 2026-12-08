@@ -1,0 +1,39 @@
+kind: Dash0GenerativeAiEvaluation
+metadata:
+  name: validity-check
+  labels:
+    dash0.com/origin: validity-check
+spec:
+  display:
+    description: Checks whether GenAI Responses are valid, and not weird responses
+      back.
+    name: Validity Check
+  enabled: true
+  judge:
+    model: light
+    output:
+      kind: numeric
+      spec:
+        threshold: 1
+    systemPrompt: Review the question & answer to ensure result matches the relevant
+      question asked in the trace.
+    userPrompt: |-
+      Question: {{ gen_ai.tool.call.arguments }}
+      Answer: {{ gen_ai.tool.call.result }}
+
+      Rate how accurate the answer is to the question, ideally they should match therefore the score should be 1. If unsure, mark as 0.
+  match:
+    filters:
+    - key: gen_ai.operation.name
+      operator: is_set
+    - key: service.name
+      operator: is
+      value: demo-support-assistant
+    - key: gen_ai.agent.name
+      operator: is
+      value: support-assistant
+    - key: gen_ai.operation.name
+      operator: is
+      value: execute_tool
+  sample:
+    rate: 1

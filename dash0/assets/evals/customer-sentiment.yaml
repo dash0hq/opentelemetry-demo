@@ -1,0 +1,48 @@
+kind: Dash0GenerativeAiEvaluation
+metadata:
+  name: customer-sentiment
+  labels:
+    dash0.com/origin: customer-sentiment
+spec:
+  display:
+    description: Classifies the customer's mood in each request.
+    name: Customer sentiment
+  enabled: true
+  judge:
+    model: light
+    output:
+      kind: categorical
+      spec:
+        options:
+        - intent: positive
+          label: satisfied
+        - intent: neutral
+          label: neutral
+        - intent: negative
+          label: frustrated
+        - intent: neutral
+          label: other
+    systemPrompt: |-
+      Classify the customer's sentiment:
+      - satisfied: thankful, pleased, or confirming that something works
+      - neutral: a plain question or request without strong emotion
+      - frustrated: annoyed, impatient, repeating themselves, or complaining
+      - other: anything that fits none of the labels above
+    userPrompt: |-
+      Customer message:
+      {{ attributes["gen_ai.input.messages"] }}
+  match:
+    filters:
+    - key: gen_ai.operation.name
+      operator: is_set
+    - key: gen_ai.operation.name
+      operator: is
+      value: chat
+    - key: service.name
+      operator: is_one_of
+      values:
+      - demo-support-assistant
+      - demo-webshop-search
+      - demo-shopping-advisor
+  sample:
+    rate: 1

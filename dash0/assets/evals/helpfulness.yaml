@@ -1,0 +1,38 @@
+kind: Dash0GenerativeAiEvaluation
+metadata:
+  name: helpfulness
+  labels:
+    dash0.com/origin: helpfulness
+spec:
+  display:
+    description: Checks whether the assistant addressed the question the user actually
+      asked.
+    name: Helpfulness
+  enabled: true
+  judge:
+    model: light
+    output:
+      kind: boolean
+    systemPrompt: Does the answer directly address the question the user asked? Answer
+      true if it does, false if it ignores, deflects, or answers a different question.
+    userPrompt: |-
+      User question:
+      {{ attributes["gen_ai.input.messages"] }}
+
+      Assistant answer:
+      {{ attributes["gen_ai.output.messages"] }}
+  match:
+    filters:
+    - key: gen_ai.operation.name
+      operator: is_set
+    - key: gen_ai.operation.name
+      operator: is
+      value: chat
+    - key: service.name
+      operator: is_one_of
+      values:
+      - demo-support-assistant
+      - demo-webshop-search
+      - demo-shopping-advisor
+  sample:
+    rate: 1

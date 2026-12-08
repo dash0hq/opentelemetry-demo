@@ -1,0 +1,42 @@
+kind: Dash0GenerativeAiEvaluation
+metadata:
+  name: grounded-answer
+  labels:
+    dash0.com/origin: grounded-answer
+spec:
+  display:
+    description: Checks whether the support assistant's answer is grounded in tool
+      results, or states facts it could not verify.
+    name: Grounded answer
+  enabled: true
+  judge:
+    model: light
+    output:
+      kind: boolean
+    systemPrompt: You are a strict reviewer of an AI customer-support agent. The agent
+      answers questions about orders by calling tools (tracking, eligibility, collection
+      rules). Your job is to check that the agent never states facts it did not obtain
+      from its tools, and that it admits uncertainty when a tool failed or returned
+      nothing.
+    userPrompt: |-
+      Conversation (including tool results): {{ gen_ai.input.messages }}
+      Agent answer: {{ gen_ai.output.messages }}
+
+      Return true if every factual claim in the answer (order status, tracking, dates, eligibility) is supported by the tool results in the conversation.
+      Return false if the answer states facts not supported by tool results, or gives a definitive answer when a tool failed or returned no data.
+  match:
+    filters:
+    - key: gen_ai.operation.name
+      operator: is_set
+    - key: gen_ai.operation.name
+      operator: is_one_of
+      values:
+      - chat
+    - key: service.name
+      operator: is_one_of
+      values:
+      - demo-support-assistant
+      - demo-webshop-search
+      - demo-shopping-advisor
+  sample:
+    rate: 0.3
