@@ -1,0 +1,36 @@
+apiVersion: openslo.com/v1
+kind: SLO
+metadata:
+  annotations:
+    dash0.com/enabled: "true"
+  labels:
+    dash0.com/origin: api-75cd077f-66d1-4213-a922-0f1486b8ca1b
+    env: production
+    team: sre
+  name: productcatalog-span-error-rate
+spec:
+  budgetingMethod: Occurrences
+  description: 99% of productcatalogservice spans complete without an ERROR status over
+    a rolling 4 weeks. Burning budget means product lookups are failing.
+  indicator:
+    metadata:
+      name: productcatalog-span-error-rate-sli
+    spec:
+      ratioMetric:
+        good:
+          metricSource:
+            spec:
+              query: '{otel_metric_name="dash0.spans", service_name="productcatalogservice",
+                otel_span_status_code!="ERROR"}'
+            type: Prometheus
+        total:
+          metricSource:
+            spec:
+              query: '{otel_metric_name="dash0.spans", service_name="productcatalogservice"}'
+            type: Prometheus
+  objectives:
+  - target: 0.99
+  service: opentelemetry-demo/productcatalogservice
+  timeWindow:
+  - duration: 4w
+    isRolling: true

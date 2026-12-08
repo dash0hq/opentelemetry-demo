@@ -1,0 +1,36 @@
+apiVersion: openslo.com/v1
+kind: SLO
+metadata:
+  annotations:
+    dash0.com/enabled: "true"
+  labels:
+    dash0.com/origin: api-c53a7970-5709-4504-8f72-a578acaeb826
+    env: production
+    team: sre
+  name: productcatalog-rpc-latency
+spec:
+  budgetingMethod: Occurrences
+  description: 95% of productcatalogservice gRPC requests finish within 250ms over a
+    rolling 4 weeks. Burning budget means product pages and search are getting slow.
+  indicator:
+    metadata:
+      name: productcatalog-rpc-latency-sli
+    spec:
+      ratioMetric:
+        good:
+          metricSource:
+            spec:
+              query: rpc_server_duration_milliseconds_bucket{service_name="productcatalogservice",
+                le="250"}
+            type: Prometheus
+        total:
+          metricSource:
+            spec:
+              query: rpc_server_duration_milliseconds_count{service_name="productcatalogservice"}
+            type: Prometheus
+  objectives:
+  - target: 0.95
+  service: opentelemetry-demo/productcatalogservice
+  timeWindow:
+  - duration: 4w
+    isRolling: true

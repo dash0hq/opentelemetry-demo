@@ -1,0 +1,37 @@
+apiVersion: openslo.com/v1
+kind: SLO
+metadata:
+  annotations:
+    dash0.com/enabled: "false"
+  labels:
+    dash0.com/origin: adservice-span-availability
+  name: adservice - span availability
+spec:
+  budgetingMethod: Occurrences
+  description: 99% of adservice server spans complete without an ERROR status over a
+    rolling 28 days. Burning budget means ad requests from the frontend are failing.
+  indicator:
+    spec:
+      ratioMetric:
+        bad:
+          metricSource:
+            spec:
+              query: histogram_count(increase({otel_metric_name="dash0.spans.red",
+                service_name="adservice", service_namespace="opentelemetry-demo",
+                otel_span_kind="SERVER", otel_span_status_code="ERROR"}[5m]))
+            type: Prometheus
+        counter: false
+        total:
+          metricSource:
+            spec:
+              query: histogram_count(increase({otel_metric_name="dash0.spans.red",
+                service_name="adservice", service_namespace="opentelemetry-demo",
+                otel_span_kind="SERVER"}[5m]))
+            type: Prometheus
+  objectives:
+  - displayName: 99% of adservice server spans succeed
+    target: 0.99
+  service: opentelemetry-demo/adservice
+  timeWindow:
+  - duration: 28d
+    isRolling: true
