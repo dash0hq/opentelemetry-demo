@@ -87,6 +87,11 @@ def identifiers(asset):
     return found
 
 
+def owned_by_slo(asset):
+    """Burn-rate check rules an SLO creates for itself; the API refuses to delete them, and they go with the SLO."""
+    return any(i.startswith("slo_") and i.endswith("_built_in_burn_alerts") for i in identifiers(asset))
+
+
 def delete_id(asset):
     return labels(asset).get("dash0.com/id") or asset.get("id") or labels(asset).get("dash0.com/origin")
 
@@ -169,7 +174,7 @@ def prune_candidates(documents):
     for directory in TYPES:
         keys = {upsert_key(doc) for _, doc in documents.get(directory, [])}
         for asset in list_assets(directory):
-            if not identifiers(asset) & keys:
+            if not identifiers(asset) & keys and not owned_by_slo(asset):
                 candidates.append((directory, asset))
     return candidates
 
