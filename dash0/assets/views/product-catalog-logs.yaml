@@ -1,0 +1,26 @@
+apiVersion: operator.dash0.com/v1alpha1
+kind: Dash0View
+metadata:
+  annotations: {}
+  labels:
+    dash0.com/id: 8a0c5309-6e33-538c-8b77-a09ad3f63a12
+  name: product-catalog-logs
+spec:
+  display:
+    description: All logs from product-catalog.
+    name: product-catalog - Logs
+  filter:
+    - key: service.name
+      operator: contains
+      value: product-catalog
+  groupBy:
+    - otel.log.severity.range
+  permissions:
+    - actions:
+        - views:read
+        - views:delete
+      role: admin
+    - actions:
+        - views:read
+      role: basic_member
+  type: logs

@@ -1,0 +1,53 @@
+apiVersion: operator.dash0.com/v1alpha1
+kind: Dash0SyntheticCheck
+metadata:
+  name: mock-http-200
+  description: Requests a mock endpoint that always returns 200 from Frankfurt every minute, as a baseline that shows a healthy synthetic check.
+  labels:
+    dash0.com/id: 64617368-3073-796e-7468-ba9ae8217a81
+spec:
+  labels: {}
+  annotations: {}
+  enabled: true
+  notifications:
+    channels: []
+  plugin:
+    kind: http
+    spec:
+      assertions:
+        criticalAssertions:
+          - kind: status_code
+            spec:
+              value: "200"
+              operator: is
+          - kind: timing
+            spec:
+              type: response
+              operator: lt
+              value: 5000ms
+        degradedAssertions:
+          - kind: timing
+            spec:
+              type: response
+              operator: lt
+              value: 2000ms
+      request:
+        headers: []
+        method: get
+        queryParameters: []
+        redirects: follow
+        tls:
+          allowInsecure: true
+        tracing:
+          addTracingHeaders: true
+        url: https://mock.httpstatus.io/200
+  retries:
+    kind: "off"
+    spec: {}
+  schedule:
+    interval: 1m
+    locations:
+      - de-frankfurt
+    strategy: all_locations
+  display:
+    name: Mock HTTP 200 endpoint

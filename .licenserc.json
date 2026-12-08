@@ -47,6 +47,7 @@
         "src/productcatalogservice/genproto/",
         "internal/tools/",
         ".github/actions/",
-        "kubernetes/local/"
+        "kubernetes/local/",
+        "dash0/assets/"
     ]
   }

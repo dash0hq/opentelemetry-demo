@@ -1,0 +1,20 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: product-catalog-errors-percentage
+  labels:
+    dash0.com/id: 4bfed2f3-1ee3-52a7-9a3f-2f6c56d4e610
+spec:
+  groups:
+    - name: product-catalog
+      interval: 1m0s
+      rules:
+        - alert: Error percentage above 0.6%
+          expr: (sum by (service_namespace, service_name) (increase({otel_metric_name = "dash0.spans", service_name = "product-catalog", service_namespace = "opentelemetry-demo", dash0_operation_name != "", otel_span_status_code = "ERROR"}[5m]))) / (sum by (service_namespace, service_name) (increase({otel_metric_name = "dash0.spans", service_name = "product-catalog", service_namespace = "opentelemetry-demo", dash0_operation_name != ""}[5m])) > 0) > $__threshold
+          for: 0s
+          keep_firing_for: 0s
+          annotations:
+            summary: More than 0.6% of product-catalog spans are errors
+            description: More than 0.6% of product-catalog spans ended with status ERROR over the last 5 minutes, so product listings and product pages fail for that share of requests.
+            dash0-threshold-critical: "0.006"
+          labels: {}
