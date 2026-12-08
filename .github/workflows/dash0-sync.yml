@@ -1,0 +1,123 @@
+# Copyright The OpenTelemetry Authors
+# SPDX-License-Identifier: Apache-2.0
+name: Sync Dash0 assets to all otel-demo orgs
+
+on:
+  pull_request:
+    paths:
+      - 'dash0/**'
+      - '.github/workflows/dash0-sync.yml'
+  push:
+    branches: [ main ]
+    paths:
+      - 'dash0/**'
+      - '.github/workflows/dash0-sync.yml'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Only show what would change
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: '3.12'
+
+      - run: python3 -m pip install --quiet PyYAML
+
+      - run: python3 dash0/sync.py validate
+
+  sync:
+    name: ${{ matrix.org }}
+    needs: validate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    concurrency:
+      group: dash0-sync-${{ matrix.org }}-${{ github.event_name == 'pull_request' && github.ref || 'apply' }}
+      cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        # prune deletes every asset not in dash0/assets/. PLA-3432: other orgs stay commented out until the GCP test org is verified.
+        include:
+          # - org: opentelemetry-demo-aws-eu-west-1-dev
+          #   api_url: https://api.eu-west-1.aws.dash0-dev.com
+          #   auth_token_secret: DASH0_AUTH_TOKEN_OTEL_DEMO_AWS_EU_WEST_1_DEV
+          #   prune: false
+          - org: opentelemetry-demo-gcp-europe-west4-dev
+            api_url: https://api.europe-west4.gcp.dash0-dev.com
+            auth_token_secret: DASH0_AUTH_TOKEN_OTEL_DEMO_GCP_DEV_EUROPE_WEST4
+            prune: true
+          # - org: opentelemetry-demo-eu-prod
+          #   api_url: https://api.eu-west-1.aws.dash0.com
+          #   auth_token_secret: DASH0_AUTH_TOKEN_OTEL_DEMO_EU_PROD
+          #   prune: false
+          # - org: opentelemetry-demo-euc1-prod
+          #   api_url: https://api.eu-central-1.aws.dash0.com
+          #   auth_token_secret: DASH0_AUTH_TOKEN_OTEL_DEMO_EUC1_PROD
+          #   prune: false
+          # - org: opentelemetry-demo-us-prod
+          #   api_url: https://api.us-west-2.aws.dash0.com
+          #   auth_token_secret: DASH0_AUTH_TOKEN_OTEL_DEMO_US_PROD
+          #   prune: false
+          # - org: opentelemetry-demo-use1-prod
+          #   api_url: https://api.us-east-1.aws.dash0.com
+          #   auth_token_secret: DASH0_AUTH_TOKEN_OTEL_DEMO_USE1_PROD
+          #   prune: false
+          # - org: opentelemetry-demo-gcp-eu-prod
+          #   api_url: https://api.europe-west4.gcp.dash0.com
+          #   auth_token_secret: DASH0_AUTH_TOKEN_OTEL_DEMO_GCP_EU_PROD
+          #   prune: false
+    env:
+      DASH0_API_URL: ${{ matrix.api_url }}
+      DASH0_AUTH_TOKEN: ${{ secrets[matrix.auth_token_secret] }}
+      DASH0_DATASET: default
+      DRY_RUN: ${{ github.event_name == 'pull_request' || inputs.dry_run }}
+    steps:
+      - name: Check token
+        id: token
+        run: |
+          if [ -z "$DASH0_AUTH_TOKEN" ]; then
+            echo "::warning::secret ${{ matrix.auth_token_secret }} is not available, skipping ${{ matrix.org }}"
+            echo "present=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        if: steps.token.outputs.present == 'true'
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        if: steps.token.outputs.present == 'true'
+        with:
+          python-version: '3.12'
+
+      - if: steps.token.outputs.present == 'true'
+        run: python3 -m pip install --quiet PyYAML
+
+      - uses: dash0hq/dash0-cli/.github/actions/setup@0e46422c7ed49d66c6089fca00bf8cc7495dd65f  # v1.22.1
+        if: steps.token.outputs.present == 'true'
+        with:
+          version: 1.22.1
+
+      - name: Plan
+        if: steps.token.outputs.present == 'true' && env.DRY_RUN == 'true'
+        run: |
+          echo "## ${{ matrix.org }} (plan)" >> "$GITHUB_STEP_SUMMARY"
+          python3 dash0/sync.py plan
+
+      - name: Apply
+        if: steps.token.outputs.present == 'true' && env.DRY_RUN != 'true'
+        run: |
+          echo "## ${{ matrix.org }}" >> "$GITHUB_STEP_SUMMARY"
+          python3 dash0/sync.py apply ${{ matrix.prune && '--prune' || '' }}

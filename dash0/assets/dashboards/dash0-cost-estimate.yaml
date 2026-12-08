@@ -1,0 +1,1341 @@
+apiVersion: perses.dev/v1alpha1
+kind: PersesDashboard
+metadata:
+  labels:
+    dash0.com/dataset: default
+    dash0.com/id: cf7ac051-3f81-4ed0-816a-d0de97f02f3e
+  name: 429033b1-1408-4f04-a953-f8e62f4d11dd
+spec:
+  display:
+    description: This dashboard provides ESTIMATES on the fees accrued over the next 30 days, based on the last 24h. This dashboard does not take into account the beginning of the billing cycle.
+    name: Dash0 - Cost Estimate
+  duration: 30m
+  layouts:
+    - kind: Grid
+      spec:
+        display:
+          collapse:
+            open: true
+          title: Overview
+        items:
+          - content:
+              $ref: "#/spec/panels/2093f54a-9b03-4265-953f-8b62acf48fa8"
+            height: 13
+            width: 9
+            x: 15
+            "y": 0
+          - content:
+              $ref: "#/spec/panels/d74e816a-07d3-444b-ab3e-44906d1e0455"
+            height: 3
+            width: 3
+            x: 0
+            "y": 10
+          - content:
+              $ref: "#/spec/panels/0dde1e42-d384-439f-99df-395e2b2a956c"
+            height: 4
+            width: 15
+            x: 0
+            "y": 0
+          - content:
+              $ref: "#/spec/panels/55bd7bda-54c0-4f47-9f83-bd15a3cc459b"
+            height: 3
+            width: 3
+            x: 3
+            "y": 10
+          - content:
+              $ref: "#/spec/panels/09cfca3d-ec71-470a-80a9-bd0ed28ca74b"
+            height: 3
+            width: 3
+            x: 6
+            "y": 10
+          - content:
+              $ref: "#/spec/panels/e34fdcf3-0b40-40eb-8921-5e83653a8169"
+            height: 6
+            width: 3
+            x: 0
+            "y": 4
+          - content:
+              $ref: "#/spec/panels/2814f2b2-8a0e-4edc-9f80-f9ae73b6268d"
+            height: 6
+            width: 3
+            x: 6
+            "y": 4
+          - content:
+              $ref: "#/spec/panels/4c7ccb14-5147-4510-8edd-ed4a0e6845a7"
+            height: 6
+            width: 3
+            x: 3
+            "y": 4
+          - content:
+              $ref: "#/spec/panels/47b8993d-6e04-4b84-b322-7124c79f82dc"
+            height: 6
+            width: 3
+            x: 9
+            "y": 4
+          - content:
+              $ref: "#/spec/panels/31c9a186-38f5-4cd0-a15b-07e707008860"
+            height: 3
+            width: 3
+            x: 9
+            "y": 10
+          - content:
+              $ref: "#/spec/panels/e2091c47-0752-4778-988e-2ea202119cad"
+            height: 6
+            width: 3
+            x: 12
+            "y": 4
+          - content:
+              $ref: "#/spec/panels/c3cf4c71-6b1d-422a-afe9-d2d74965a2f3"
+            height: 3
+            width: 3
+            x: 12
+            "y": 10
+    - kind: Grid
+      spec:
+        display:
+          collapse:
+            open: true
+          title: Estimated tracing usage over 30 days
+        items:
+          - content:
+              $ref: "#/spec/panels/06dddce1-c346-4e43-adf0-3f05a3d8b020"
+            height: 7
+            width: 15
+            x: 0
+            "y": 8
+          - content:
+              $ref: "#/spec/panels/22663dba-2fdb-4cdb-8f92-3d06a128d70b"
+            height: 8
+            width: 15
+            x: 0
+            "y": 0
+          - content:
+              $ref: "#/spec/panels/23d75cc3-234e-4544-9645-efed604a6608"
+            height: 4
+            width: 9
+            x: 15
+            "y": 0
+          - content:
+              $ref: "#/spec/panels/dc541599-eca6-4891-84c8-3d15c86ecb33"
+            height: 4
+            width: 9
+            x: 15
+            "y": 4
+          - content:
+              $ref: "#/spec/panels/b501a581-44e6-4f7c-b08e-03dc3f4804a7"
+            height: 7
+            width: 9
+            x: 15
+            "y": 8
+    - kind: Grid
+      spec:
+        display:
+          collapse:
+            open: true
+          title: Estimated logging usage over 30 days
+        items:
+          - content:
+              $ref: "#/spec/panels/06dddce1-c346-4e43-adf0-3f05a3d8b020-copy-1"
+            height: 12
+            width: 15
+            x: 0
+            "y": 0
+          - content:
+              $ref: "#/spec/panels/97c991a2-8a8d-4341-8690-ae3f1736d0aa"
+            height: 6
+            width: 9
+            x: 15
+            "y": 0
+          - content:
+              $ref: "#/spec/panels/10cc87cb-ca3f-44da-997a-1684e6d098aa"
+            height: 6
+            width: 9
+            x: 15
+            "y": 6
+    - kind: Grid
+      spec:
+        display:
+          collapse:
+            open: true
+          title: Estimated metrics usage over 30 days
+        items:
+          - content:
+              $ref: "#/spec/panels/b3c465c9-f8fc-41f8-85f5-862effba8fc5"
+            height: 12
+            width: 15
+            x: 0
+            "y": 0
+          - content:
+              $ref: "#/spec/panels/40e18dc7-f6bf-430c-938c-bc686987148e"
+            height: 6
+            width: 9
+            x: 15
+            "y": 0
+          - content:
+              $ref: "#/spec/panels/0ca4355b-a861-47dc-8166-813d311d23de"
+            height: 6
+            width: 9
+            x: 15
+            "y": 6
+    - kind: Grid
+      spec:
+        display:
+          collapse:
+            open: true
+          title: Estimated web monitoring usage over 30 days
+        items:
+          - content:
+              $ref: "#/spec/panels/ee33cf9a-fc9b-4522-8fae-13ceb13616ec"
+            height: 7
+            width: 15
+            x: 0
+            "y": 0
+          - content:
+              $ref: "#/spec/panels/85f68abc-cb19-468d-b349-6415de641259"
+            height: 4
+            width: 9
+            x: 15
+            "y": 0
+          - content:
+              $ref: "#/spec/panels/29798ecd-7ff9-4d18-9c76-126f814d6031"
+            height: 3
+            width: 9
+            x: 15
+            "y": 4
+    - kind: Grid
+      spec:
+        display:
+          collapse:
+            open: true
+          title: Estimated synthetic monitoring usage over 30 days
+        items:
+          - content:
+              $ref: "#/spec/panels/bc3cb025-961b-4e51-9d37-63ba1a1596a5"
+            height: 7
+            width: 15
+            x: 0
+            "y": 0
+          - content:
+              $ref: "#/spec/panels/2e048de5-cab3-43f2-ba47-7ff5ddc7401a"
+            height: 4
+            width: 9
+            x: 15
+            "y": 0
+          - content:
+              $ref: "#/spec/panels/fabb6e56-287c-4fa6-8a4d-a379f2ecac52"
+            height: 3
+            width: 9
+            x: 15
+            "y": 4
+  panels:
+    06dddce1-c346-4e43-adf0-3f05a3d8b020:
+      kind: Panel
+      spec:
+        display:
+          description: ""
+          name: Total span events by service (Top 100)
+        links: []
+        plugin:
+          kind: TimeSeriesTable
+          spec:
+            formats:
+              0d7aacad-751e-4f91-ae9e-1b176b4cd5d5:
+                decimalPlaces: 2
+                enforceMinimumFractionDigits: false
+                shortValues: true
+                signDisplay: auto
+                unit: currency-usd
+        queries:
+          - kind: TimeSeriesQuery
+            spec:
+              plugin:
+                kind: PrometheusTimeSeriesQuery
+                spec:
+                  hidden: false
+                  id: 0d7aacad-751e-4f91-ae9e-1b176b4cd5d5
+                  query: |-
+                    topk(100,
+                      sum by (service_namespace, service_name) (
+                        increase(dash0_span_events_total[$baseline])
+                      )/$baseline*(30*24*60*60) / 1000000 * $price_per_1m_logs_spans
+                    )>0
+                    OR on() vector(0)
+                  requestId: |-
+                    topk(100,
+                      sum by (service_namespace, service_name) (
+                        increase(dash0_span_events_total[$baseline])
+                      )/$baseline*(30*24*60*60) / 1000000 * $price_per_1m_logs_spans
+                    )>0
+                    OR on() vector(0)
+                  seriesNameFormat: Fees by service
+    06dddce1-c346-4e43-adf0-3f05a3d8b020-copy-1:
+      kind: Panel
+      spec:
+        display:
+          description: ""
+          name: Total logs by resource (Top 100)
+        links: []
+        plugin:
+          kind: TimeSeriesTable
+          spec:
+            formats:
+              ce41d80b-b68f-4d3b-9f14-6af770131db8:
+                decimalPlaces: 2
+                enforceMinimumFractionDigits: false
+                shortValues: false
+                signDisplay: auto
+                unit: currency-usd
+        queries:
+          - kind: TimeSeriesQuery
+            spec:
+              plugin:
+                kind: PrometheusTimeSeriesQuery
+                spec:
+                  hidden: false
+                  id: ce41d80b-b68f-4d3b-9f14-6af770131db8
+                  query: |-
+                    topk(100,
+                      sum by (dash0_resource_type,dash0_resource_name) (
+                        increase(dash0_logs_total[$baseline])
+                      )/$baseline*(30*24*60*60) / 1000000 * $price_per_1m_logs_spans > 0
+                    ) OR on() vector(0)
+                  requestId: |-
+                    topk(100,
+                      sum by (dash0_resource_type,dash0_resource_name) (
+                        increase(dash0_logs_total[$baseline])
+                      )/$baseline*(30*24*60*60) / 1000000 * $price_per_1m_logs_spans > 0
+                    ) OR on() vector(0)
+                  seriesNameFormat: Fees by resource
+    09cfca3d-ec71-470a-80a9-bd0ed28ca74b:
+      kind: Panel
+      spec:
+        display:
+          description: ""
+          name: Metrics/30d
+        links: []
+        plugin:
+          kind: Dash0TreeMapChart
+          spec:
+            calculation: last-number
+            format:
+              decimalPlaces: 2
+              enforceMinimumFractionDigits: false
+              shortValues: false
+              signDisplay: auto
+              unit: currency-usd
+            querySettings: []
+            thresholds:
+              steps:
+                - color: "#1f1f22"
+                  value: -1
+            visual:
+              palette:
+                mode: greyScaleDark
+        queries:
+          - kind: TimeSeriesQuery
+            spec:
+              plugin:
+                kind: PrometheusTimeSeriesQuery
+                spec:
+                  hidden: false
+                  id: 7f9dab69-1883-4b82-8ba5-05df624756fe
+                  query: (clamp_min((sum(increase(dash0_metrics_datapoints_total{otel_metric_name!~"^dash0.*"}[$baseline]))/$baseline*(30*24*60*60))/1e6* $price_per_1m_metric_points,0) OR vector (0.001))
+                  requestId: (clamp_min((sum(increase(dash0_metrics_datapoints_total{otel_metric_name!~"^dash0.*"}[$baseline]))/$baseline*(30*24*60*60))/1e6* $price_per_1m_metric_points,0) OR vector (0.001))
+                  seriesNameFormat: Fees
+    0ca4355b-a861-47dc-8166-813d311d23de:
+      kind: Panel
+      spec:
+        display:
+          description: ""
+          name: Metric fees
+        links: []
+        plugin:
+          kind: Dash0TreeMapChart
+          spec:
+            calculation: last-number
+            format:
+              decimalPlaces: 2
+              enforceMinimumFractionDigits: false
+              shortValues: false
+              signDisplay: auto
+              unit: currency-usd
+            querySettings: []
+            thresholds:
+              steps:
+                - color: "#1f1f22"
+                  value: 0
+            visual:
+              palette:
+                mode: greyScaleDark
+        queries:
+          - kind: TimeSeriesQuery
+            spec:
+              plugin:
+                kind: PrometheusTimeSeriesQuery
+                spec:
+                  hidden: false
+                  id: 7b407abe-fb5e-4a90-b59f-6205c7290e25
+                  query: (clamp_min((sum(increase(dash0_metrics_datapoints_total{otel_metric_name!~"^dash0.*"}[$baseline]))/$baseline*(30*24*60*60))/1e6* $price_per_1m_metric_points,0) OR vector (0.001))
+                  requestId: (clamp_min((sum(increase(dash0_metrics_datapoints_total{otel_metric_name!~"^dash0.*"}[$baseline]))/$baseline*(30*24*60*60))/1e6* $price_per_1m_metric_points,0) OR vector (0.001))
+                  seriesNameFormat: Metrics fees
+    0dde1e42-d384-439f-99df-395e2b2a956c:
+      kind: Panel
+      spec:
+        display:
+          description: ""
+          name: Total fees
+        links: []
+        plugin:
+          kind: Dash0TreeMapChart
+          spec:
+            calculation: last-number
+            format:
+              decimalPlaces: 2
+              enforceMinimumFractionDigits: false
+              shortValues: false
+              signDisplay: auto
+              unit: currency-usd
+            querySettings: []
+            thresholds:
+              steps:
+                - color: "#1f1f22"
+                  value: 0
+            visual:
+              palette:
+                mode: greyScaleDark
+        queries:
+          - kind: TimeSeriesQuery
+            spec:
+              plugin:
+                kind: PrometheusTimeSeriesQuery
+                spec:
+                  hidden: false
+                  id: 1375ed6b-515c-419c-9545-56ff23fa51d8
+                  query: |-
+                    (clamp_min(((sum(increase(dash0_spans_total[$baseline]))+sum(increase(dash0_span_events_total[$baseline])))/$baseline*(30*24*60*60))/1e6* $price_per_1m_logs_spans,0) OR vector (0)) +
+                    (clamp_min((sum(increase(dash0_metrics_datapoints_total{otel_metric_name!~"^dash0.*"}[$baseline]))/$baseline*(30*24*60*60))/1e6* $price_per_1m_metric_points,0) OR vector (0)) +
+                    (clamp_min((sum(increase(dash0_logs_total[$baseline]))/$baseline*(30*24*60*60))/1e6* $price_per_1m_logs_spans,0) OR vector (0)) +
+                    (clamp_min((sum(increase(dash0_web_events_total[$baseline]))/$baseline*(30*24*60*60))/1e6* $price_per_1m_logs_spans,0) OR vector (0.001)) +
+                    (clamp_min((sum(increase(dash0_synthetic_check_runs_total[$baseline]))/$baseline*(30*24*60*60))/1e3* $price_per_1k_synthetic_api_check_runs,0) OR vector (0.001))
+                  requestId: (clamp_min(((sum(increase(dash0_spans_total[$baseline]))+sum(increase(dash0_span_events_total[$baseline])))/$baseline*(30*24*60*60))/1e6* $price_per_1m_logs_spans,0) OR vector (0)) +(clamp_min((sum(increase(dash0_metrics_datapoints_total{otel_metric_name!~"^dash0.*"}[$baseline]))/$baseline*(30*24*60*60))/1e6* $price_per_1m_metric_points,0) OR vector (0)) +(clamp_min((sum(increase(dash0_logs_total[$baseline]))/$baseline*(30*24*60*60))/1e6* $price_per_1m_logs_spans,0) OR vector (0))
+                  seriesNameFormat: Estimated total fees
+    10cc87cb-ca3f-44da-997a-1684e6d098aa:
+      kind: Panel
+      spec:
+        display:
+          description: ""
+          name: Logging fees
+        links: []
+        plugin:
+          kind: Dash0TreeMapChart
+          spec:
+            calculation: last-number
+            format:
+              decimalPlaces: 2
+              enforceMinimumFractionDigits: false
+              shortValues: false
+              signDisplay: auto
+              unit: currency-usd
+            querySettings: []
+            thresholds:
+              steps:
+                - color: "#1f1f22"
+                  value: 0
+            visual:
+              palette:
+                mode: greyScaleDark
+        queries:
+          - kind: TimeSeriesQuery
+            spec:
+              plugin:
+                kind: PrometheusTimeSeriesQuery
+                spec:
+                  hidden: false
+                  id: 29e8191b-1f8a-4116-9b7b-92295d4e8237
+                  query: (clamp_min((sum(increase(dash0_logs_total[$baseline]))/$baseline*(30*24*60*60))/1e6* $price_per_1m_logs_spans,0) OR vector (0.001))
+                  requestId: (clamp_min((sum(increase(dash0_logs_total[$baseline]))/$baseline*(30*24*60*60))/1e6* $price_per_1m_logs_spans,0) OR vector (0.001))
+                  seriesNameFormat: Logging fees
+    2093f54a-9b03-4265-953f-8b62acf48fa8:
+      kind: Panel
+      spec:
+        display:
+          description: ""
+          name: " "
+        links: []
+        plugin:
+          kind: Markdown
+          spec:
+            text: |-
+              # Dash0 Cost Estimate
+
+              ## Extrapolate volume from past $baseline to 30 days
+              Adjust baseline in the dashboard variables to change the reference timeframe
+
+
+              ## Dash0 fees
+
+              - **$0.60** per  **1M spans/span events**
+              - **$0.60** per  **1M log records**
+              - **$0.20** per  **1M metric data points**
+              - **$0.60** per  **1M web events**
+              - **$0.20** per  **1K synthetic API check runs**
+    22663dba-2fdb-4cdb-8f92-3d06a128d70b:
+      kind: Panel
+      spec:
+        display:
+          description: ""
+          name: Total spans by service (Top 100)
+        links: []
+        plugin:
+          kind: TimeSeriesTable
+          spec:
+            formats:
+              f5e316d2-79c0-4a2a-b77a-8d8547f78020:
+                decimalPlaces: 2
+                enforceMinimumFractionDigits: false
+                shortValues: true
+                signDisplay: auto
+                unit: currency-usd
+        queries:
+          - kind: TimeSeriesQuery
+            spec:
+              plugin:
+                kind: PrometheusTimeSeriesQuery
+                spec:
+                  hidden: false
+                  id: f5e316d2-79c0-4a2a-b77a-8d8547f78020
+                  query: |-
+                    topk(100,
+                      sum by (service_namespace, service_name) (
+                        increase(dash0_spans_total[$baseline])
+                      ) /$baseline*(30*24*60*60) / 1000000 * $price_per_1m_logs_spans
+                    ) >0
+                    OR on() vector(0)
+                  requestId: |-
+                    topk(100,
+                      sum by (service_namespace, service_name) (
+                        increase(dash0_spans_total[$baseline])
+                      ) /$baseline*(30*24*60*60) / 1000000 * $price_per_1m_logs_spans
+                    ) >0
+                    OR on() vector(0)
+                  seriesNameFormat: Fees by service
+    23d75cc3-234e-4544-9645-efed604a6608:
+      kind: Panel
+      spec:
+        display:
+          description: ""
+          name: Total spans
+        links: []
+        plugin:
+          kind: Dash0TreeMapChart
+          spec:
+            calculation: last-number
+            format:
+              decimalPlaces: 0
+              enforceMinimumFractionDigits: false
+              shortValues: false
+              signDisplay: auto
+              unit: decimal
+            thresholds:
+              steps:
+                - color: "#1f1f22"
+                  value: 0
+            visual:
+              palette:
+                mode: greyScaleDark
+        queries:
+          - kind: TimeSeriesQuery
+            spec:
+              plugin:
+                kind: PrometheusTimeSeriesQuery
+                spec:
+                  hidden: false
+                  id: 15ff8571-6f96-4311-a09f-acb258e90f26
+                  query: (sum(increase(dash0_spans_total[$baseline]))/$baseline*(30*24*60*60)) OR vector (0.001)
+                  requestId: (sum(increase(dash0_spans_total[$baseline]))/$baseline*(30*24*60*60)) OR vector (0.001)
+                  seriesNameFormat: Total spans
+    2814f2b2-8a0e-4edc-9f80-f9ae73b6268d:
+      kind: Panel
+      spec:
+        display:
+          description: ""
+          name: Metrics/30d
+        links: []
+        plugin:
+          kind: GaugeChart
+          spec:
+            calculation: instant
+            dash0Extensions:
+              displayMode: normal
+              hideSeriesName: false
+            format:
+              decimalPlaces: 0
+              enforceMinimumFractionDigits: false
+              shortValues: true
+              signDisplay: auto
+              unit: decimal
+            max: 99999975
+            querySettings: []
+            thresholds:
+              steps: []
+        queries:
+          - kind: TimeSeriesQuery
+            spec:
+              plugin:
+                kind: PrometheusTimeSeriesQuery
+                spec:
+                  hidden: false
+                  id: df3057ba-597b-4794-af86-1d3dc1c2c6a3
+                  query: clamp_min(sum(increase(dash0_metrics_datapoints_total{otel_metric_name!~"^dash0.*"}[$baseline]))/$baseline*(30*24*60*60),0) OR vector (0)
+                  requestId: clamp_min(sum(increase(dash0_metrics_datapoints_total{otel_metric_name!~"^dash0.*"}[$baseline]))/$baseline*(30*24*60*60),0) OR vector (0)
+                  seriesNameFormat: Metric Data Points
+    29798ecd-7ff9-4d18-9c76-126f814d6031:
+      kind: Panel
+      spec:
+        display:
+          description: ""
+          name: Website monitoring fees
+        links: []
+        plugin:
+          kind: Dash0TreeMapChart
+          spec:
+            calculation: last-number
+            format:
+              decimalPlaces: 2
+              enforceMinimumFractionDigits: false
+              shortValues: false
+              signDisplay: auto
+              unit: currency-usd
+            querySettings: []
+            thresholds:
+              steps:
+                - color: "#1f1f22"
+                  value: 0
+            visual:
+              palette:
+                mode: greyScaleDark
+        queries:
+          - kind: TimeSeriesQuery
+            spec:
+              plugin:
+                kind: PrometheusTimeSeriesQuery
+                spec:
+                  hidden: false
+                  id: 2e2ff9c9-8ef0-4867-a395-cca5243fbae2
+                  query: (clamp_min(((sum(increase(dash0_web_events_total[$baseline])))/$baseline*(30*24*60*60))/1e6* $price_per_1m_logs_spans,0) OR vector (0.001))
+                  requestId: (clamp_min(((sum(increase(dash0_spans_total[$baseline]))+sum(increase(dash0_span_events_total[$baseline])))/$baseline*(30*24*60*60))/1e6* $price_per_1m_logs_spans,0) OR vector (0.001))
+                  seriesNameFormat: Website monitoring fees
+    2e048de5-cab3-43f2-ba47-7ff5ddc7401a:
+      kind: Panel
+      spec:
+        display:
+          description: ""
+          name: Total synthetic API check runs
+        links: []
+        plugin:
+          kind: Dash0TreeMapChart
+          spec:
+            calculation: last-number
+            format:
+              decimalPlaces: 0
+              enforceMinimumFractionDigits: false
+              shortValues: false
+              signDisplay: auto
+              unit: decimal
+            querySettings: []
+            thresholds:
+              steps:
+                - color: "#1f1f22"
+                  value: 0
+            visual:
+              palette:
+                mode: greyScaleDark
+        queries:
+          - kind: TimeSeriesQuery
+            spec:
+              plugin:
+                kind: PrometheusTimeSeriesQuery
+                spec:
+                  hidden: false
+                  id: 15ff8571-6f96-4311-a09f-acb258e90f26
+                  query: (sum(increase(dash0_synthetic_check_runs_total[$baseline]))/$baseline*(30*24*60*60)) OR vector (0.001)
+                  requestId: (sum(increase(dash0_spans_total[$baseline]))/$baseline*(30*24*60*60)) OR vector (0.001)
+                  seriesNameFormat: Total synthetic API check runs
+    31c9a186-38f5-4cd0-a15b-07e707008860:
+      kind: Panel
+      spec:
+        display:
+          description: ""
+          name: Website Mon./30s
+        links: []
+        plugin:
+          kind: Dash0TreeMapChart
+          spec:
+            calculation: last-number
+            format:
+              decimalPlaces: 2
+              enforceMinimumFractionDigits: false
+              shortValues: false
+              signDisplay: auto
+              unit: currency-usd
+            querySettings: []
+            thresholds:
+              steps:
+                - color: "#1f1f22"
+                  value: 0
+            visual:
+              palette:
+                mode: greyScaleDark
+        queries:
+          - kind: TimeSeriesQuery
+            spec:
+              plugin:
+                kind: PrometheusTimeSeriesQuery
+                spec:
+                  hidden: false
+                  id: 7b43c206-d764-4a1c-955b-e994965ae09c
+                  query: (clamp_min((sum(increase(dash0_web_events_total[$baseline]))/$baseline*(30*24*60*60))/1e6* $price_per_1m_logs_spans,0) OR vector (0.001))
+                  requestId: (clamp_min(((sum(increase(dash0_spans_total[$baseline]))+sum(increase(dash0_span_events_total[$baseline])))/$baseline*(30*24*60*60))/1e6* $price_per_1m_logs_spans,0) OR vector (0.001))
+                  seriesNameFormat: Fees
+    40e18dc7-f6bf-430c-938c-bc686987148e:
+      kind: Panel
+      spec:
+        display:
+          description: ""
+          name: Total metric datapoints
+        links: []
+        plugin:
+          kind: Dash0TreeMapChart
+          spec:
+            calculation: last-number
+            format:
+              decimalPlaces: 0
+              enforceMinimumFractionDigits: false
+              shortValues: false
+              signDisplay: auto
+              unit: decimal
+            querySettings: []
+            thresholds:
+              steps:
+                - color: "#1f1f22"
+                  value: 0
+            visual:
+              palette:
+                mode: greyScaleDark
+        queries:
+          - kind: TimeSeriesQuery
+            spec:
+              plugin:
+                kind: PrometheusTimeSeriesQuery
+                spec:
+                  hidden: false
+                  id: df9816e3-53b6-4e9d-befc-ccf6fa5bd1cc
+                  query: (sum(increase(dash0_metrics_datapoints_total{otel_metric_name!~"^dash0.*"}[$baseline]))/$baseline*(30*24*60*60)) OR vector (0.001)
+                  requestId: (sum(increase(dash0_metrics_datapoints_total{otel_metric_name!~"^dash0.*"}[$baseline]))/$baseline*(30*24*60*60)) OR vector (0.001)
+                  seriesNameFormat: Total metric datapoints
+    47b8993d-6e04-4b84-b322-7124c79f82dc:
+      kind: Panel
+      spec:
+        display:
+          description: ""
+          name: Website Mon./30s
+        links: []
+        plugin:
+          kind: GaugeChart
+          spec:
+            calculation: instant
+            dash0Extensions:
+              displayMode: normal
+              hideSeriesName: false
+            format:
+              decimalPlaces: 0
+              enforceMinimumFractionDigits: false
+              shortValues: true
+              signDisplay: auto
+              unit: decimal
+            max: 25000000
+            querySettings: []
+            thresholds:
+              steps: []
+        queries:
+          - kind: TimeSeriesQuery
+            spec:
+              plugin:
+                kind: PrometheusTimeSeriesQuery
+                spec:
+                  hidden: false
+                  id: 6687b937-1820-41fe-8636-ac700d12e6f6
+                  query: clamp_min(sum(increase(dash0_web_events_total[$baseline]))/$baseline*(30*24*60*60),0) OR vector (0)
+                  requestId: clamp_min((sum(increase(dash0_spans_total[$baseline]))+sum(increase(dash0_span_events_total[$baseline])))/$baseline*(30*24*60*60),0) OR vector (0)
+                  seriesNameFormat: Web Events
+    4c7ccb14-5147-4510-8edd-ed4a0e6845a7:
+      kind: Panel
+      spec:
+        display:
+          description: ""
+          name: Logging/30d
+        links: []
+        plugin:
+          kind: GaugeChart
+          spec:
+            calculation: instant
+            dash0Extensions:
+              displayMode: normal
+              hideSeriesName: false
+            format:
+              decimalPlaces: 0
+              enforceMinimumFractionDigits: false
+              shortValues: true
+              signDisplay: auto
+              unit: decimal
+            max: 25000000
+            querySettings: []
+            thresholds:
+              steps: []
+        queries:
+          - kind: TimeSeriesQuery
+            spec:
+              plugin:
+                kind: PrometheusTimeSeriesQuery
+                spec:
+                  hidden: false
+                  id: 42b26080-b196-4076-9271-1acad47d907e
+                  query: clamp_min(sum(increase(dash0_logs_total[$baseline]))/$baseline*(30*24*60*60),0) OR vector (0)
+                  requestId: clamp_min(sum(increase(dash0_logs_total[$baseline]))/$baseline*(30*24*60*60),0) OR vector (0)
+                  seriesNameFormat: Logs
+    55bd7bda-54c0-4f47-9f83-bd15a3cc459b:
+      kind: Panel
+      spec:
+        display:
+          description: ""
+          name: Logging/30d
+        links: []
+        plugin:
+          kind: Dash0TreeMapChart
+          spec:
+            calculation: last-number
+            format:
+              decimalPlaces: 2
+              enforceMinimumFractionDigits: false
+              shortValues: false
+              signDisplay: auto
+              unit: currency-usd
+            querySettings: []
+            thresholds:
+              steps:
+                - color: "#1f1f22"
+                  value: 0
+            visual:
+              palette:
+                mode: greyScaleDark
+        queries:
+          - kind: TimeSeriesQuery
+            spec:
+              plugin:
+                kind: PrometheusTimeSeriesQuery
+                spec:
+                  hidden: false
+                  id: f3ef056b-95b6-4ebd-b223-1fa26a02714b
+                  query: (clamp_min((sum(increase(dash0_logs_total[$baseline]))/$baseline*(30*24*60*60))/1e6* $price_per_1m_logs_spans,0) OR vector (0.001))
+                  requestId: (clamp_min((sum(increase(dash0_logs_total[$baseline]))/$baseline*(30*24*60*60))/1e6* $price_per_1m_logs_spans,0) OR vector (0.001))
+                  seriesNameFormat: Fees
+    85f68abc-cb19-468d-b349-6415de641259:
+      kind: Panel
+      spec:
+        display:
+          description: ""
+          name: Total web events
+        links: []
+        plugin:
+          kind: Dash0TreeMapChart
+          spec:
+            calculation: last-number
+            format:
+              decimalPlaces: 0
+              enforceMinimumFractionDigits: false
+              shortValues: false
+              signDisplay: auto
+              unit: decimal
+            querySettings: []
+            thresholds:
+              steps:
+                - color: "#1f1f22"
+                  value: 0
+            visual:
+              palette:
+                mode: greyScaleDark
+        queries:
+          - kind: TimeSeriesQuery
+            spec:
+              plugin:
+                kind: PrometheusTimeSeriesQuery
+                spec:
+                  hidden: false
+                  id: 15ff8571-6f96-4311-a09f-acb258e90f26
+                  query: (sum(increase(dash0_web_events_total[$baseline]))/$baseline*(30*24*60*60)) OR vector (0.001)
+                  requestId: (sum(increase(dash0_spans_total[$baseline]))/$baseline*(30*24*60*60)) OR vector (0.001)
+                  seriesNameFormat: Total web events
+    97c991a2-8a8d-4341-8690-ae3f1736d0aa:
+      kind: Panel
+      spec:
+        display:
+          description: ""
+          name: Total logs
+        links: []
+        plugin:
+          kind: Dash0TreeMapChart
+          spec:
+            calculation: last-number
+            format:
+              decimalPlaces: 0
+              enforceMinimumFractionDigits: false
+              shortValues: false
+              signDisplay: auto
+              unit: decimal
+            thresholds:
+              steps:
+                - color: "#1f1f22"
+                  value: 0
+            visual:
+              palette:
+                mode: greyScaleDark
+        queries:
+          - kind: TimeSeriesQuery
+            spec:
+              plugin:
+                kind: PrometheusTimeSeriesQuery
+                spec:
+                  hidden: false
+                  id: 68535b44-2d11-4e9b-ae2c-85a12716a653
+                  query: (sum(increase(dash0_logs_total[$baseline]))/$baseline*(30*24*60*60)) OR vector (0.001)
+                  requestId: (sum(increase(dash0_logs_total[$baseline]))/$baseline*(30*24*60*60)) OR vector (0.001)
+                  seriesNameFormat: Total logs
+    b3c465c9-f8fc-41f8-85f5-862effba8fc5:
+      kind: Panel
+      spec:
+        display:
+          description: ""
+          name: Total metric datapoints by resource (Top 100)
+        links: []
+        plugin:
+          kind: TimeSeriesTable
+          spec:
+            formats:
+              3fdbf15d-126c-4b09-9f32-eaf4954b6494:
+                decimalPlaces: 2
+                enforceMinimumFractionDigits: false
+                shortValues: true
+                signDisplay: auto
+                unit: currency-usd
+        queries:
+          - kind: TimeSeriesQuery
+            spec:
+              plugin:
+                kind: PrometheusTimeSeriesQuery
+                spec:
+                  hidden: false
+                  id: 3fdbf15d-126c-4b09-9f32-eaf4954b6494
+                  query: |-
+                    topk(100,
+                      sum by (dash0_resource_name,dash0_resource_type) (
+                        increase(dash0_metrics_datapoints_total{otel_metric_name!~"^dash0.*"}[$baseline])
+                      ) /$baseline*(30*24*60*60) / 1000000 * $price_per_1m_metric_points
+                    ) >0
+                    OR on() vector(0)
+                  requestId: |-
+                    topk(100,
+                      sum by (dash0_resource_name,dash0_resource_type) (
+                          increase(dash0_metrics_datapoints_total{otel_metric_name!~"^dash0.*"}[$baseline])
+                      )
+                    )/$baseline*(30*24*60*60) / 1000000 * $price_per_1m_metric_points > 0 OR on() vector(0)
+                  seriesNameFormat: Fees by resource
+    b501a581-44e6-4f7c-b08e-03dc3f4804a7:
+      kind: Panel
+      spec:
+        display:
+          description: ""
+          name: Tracing fees
+        links: []
+        plugin:
+          kind: Dash0TreeMapChart
+          spec:
+            calculation: last-number
+            format:
+              decimalPlaces: 2
+              enforceMinimumFractionDigits: false
+              shortValues: false
+              signDisplay: auto
+              unit: currency-usd
+            querySettings: []
+            thresholds:
+              steps:
+                - color: "#1f1f22"
+                  value: 0
+            visual:
+              palette:
+                mode: greyScaleDark
+        queries:
+          - kind: TimeSeriesQuery
+            spec:
+              plugin:
+                kind: PrometheusTimeSeriesQuery
+                spec:
+                  hidden: false
+                  id: 2e2ff9c9-8ef0-4867-a395-cca5243fbae2
+                  query: (clamp_min(((sum(increase(dash0_spans_total[$baseline]))+sum(increase(dash0_span_events_total[$baseline])))/$baseline*(30*24*60*60))/1e6* $price_per_1m_logs_spans,0) OR vector (0.001))
+                  requestId: (clamp_min(((sum(increase(dash0_spans_total[$baseline]))+sum(increase(dash0_span_events_total[$baseline])))/$baseline*(30*24*60*60))/1e6* $price_per_1m_logs_spans,0) OR vector (0.001))
+                  seriesNameFormat: Tracing fees
+    bc3cb025-961b-4e51-9d37-63ba1a1596a5:
+      kind: Panel
+      spec:
+        display:
+          description: ""
+          name: Total synthetic check runs by check and location (Top 100)
+        links: []
+        plugin:
+          kind: TimeSeriesTable
+          spec:
+            formats:
+              85418559-df1a-4ef5-a7e7-772bda1f3ab7:
+                enforceMinimumFractionDigits: false
+                shortValues: false
+                signDisplay: auto
+                unit: currency-usd
+        queries:
+          - kind: TimeSeriesQuery
+            spec:
+              plugin:
+                kind: PrometheusTimeSeriesQuery
+                spec:
+                  hidden: false
+                  id: 85418559-df1a-4ef5-a7e7-772bda1f3ab7
+                  query: |-
+                    topk(100,
+                      sum by (dash0_check_id) (
+                        increase(dash0_synthetic_check_runs_total[$baseline])
+                      ) /$baseline*(30*24*60*60) / 1000 * $price_per_1k_synthetic_api_check_runs
+                    ) >0
+                    OR on() vector(0)
+                  requestId: |-
+                    topk(100,
+                      sum by (service_namespace, service_name) (
+                        increase(dash0_span_events_total[$baseline])
+                      )/$baseline*(30*24*60*60) / 1000000 * $price_per_1m_logs_spans
+                    )>0
+                    OR on() vector(0)
+                  seriesNameFormat: Fees by check
+    c3cf4c71-6b1d-422a-afe9-d2d74965a2f3:
+      kind: Panel
+      spec:
+        display:
+          description: ""
+          name: Synthetic M./30d
+        links: []
+        plugin:
+          kind: Dash0TreeMapChart
+          spec:
+            calculation: last-number
+            format:
+              decimalPlaces: 2
+              enforceMinimumFractionDigits: false
+              shortValues: false
+              signDisplay: auto
+              unit: currency-usd
+            querySettings: []
+            thresholds:
+              steps:
+                - color: "#1f1f22"
+                  value: 0
+            visual:
+              palette:
+                mode: greyScaleDark
+        queries:
+          - kind: TimeSeriesQuery
+            spec:
+              plugin:
+                kind: PrometheusTimeSeriesQuery
+                spec:
+                  hidden: false
+                  id: 7b43c206-d764-4a1c-955b-e994965ae09c
+                  query: (clamp_min((sum(increase(dash0_synthetic_check_runs_total[$baseline]))/$baseline*(30*24*60*60))/1e3* $price_per_1k_synthetic_api_check_runs,0) OR vector (0.001))
+                  requestId: (clamp_min(((sum(increase(dash0_spans_total[$baseline]))+sum(increase(dash0_span_events_total[$baseline])))/$baseline*(30*24*60*60))/1e6* $price_per_1m_logs_spans,0) OR vector (0.001))
+                  seriesNameFormat: Fees
+    d74e816a-07d3-444b-ab3e-44906d1e0455:
+      kind: Panel
+      spec:
+        display:
+          description: ""
+          name: Tracing/30d
+        links: []
+        plugin:
+          kind: Dash0TreeMapChart
+          spec:
+            calculation: last-number
+            format:
+              decimalPlaces: 2
+              enforceMinimumFractionDigits: false
+              shortValues: false
+              signDisplay: auto
+              unit: currency-usd
+            querySettings: []
+            thresholds:
+              steps:
+                - color: "#1f1f22"
+                  value: 0
+            visual:
+              palette:
+                mode: greyScaleDark
+        queries:
+          - kind: TimeSeriesQuery
+            spec:
+              plugin:
+                kind: PrometheusTimeSeriesQuery
+                spec:
+                  hidden: false
+                  id: 7b43c206-d764-4a1c-955b-e994965ae09c
+                  query: (clamp_min(((sum(increase(dash0_spans_total[$baseline]))+sum(increase(dash0_span_events_total[$baseline])))/$baseline*(30*24*60*60))/1e6* $price_per_1m_logs_spans,0) OR vector (0.001))
+                  requestId: (clamp_min(((sum(increase(dash0_spans_total[$baseline]))+sum(increase(dash0_span_events_total[$baseline])))/$baseline*(30*24*60*60))/1e6* $price_per_1m_logs_spans,0) OR vector (0.001))
+                  seriesNameFormat: Fees
+    dc541599-eca6-4891-84c8-3d15c86ecb33:
+      kind: Panel
+      spec:
+        display:
+          description: ""
+          name: Total span events
+        links: []
+        plugin:
+          kind: Dash0TreeMapChart
+          spec:
+            calculation: last-number
+            format:
+              decimalPlaces: 0
+              enforceMinimumFractionDigits: false
+              shortValues: false
+              signDisplay: auto
+              unit: decimal
+            thresholds:
+              steps:
+                - color: "#1f1f22"
+                  value: 0
+            visual:
+              palette:
+                mode: greyScaleDark
+        queries:
+          - kind: TimeSeriesQuery
+            spec:
+              plugin:
+                kind: PrometheusTimeSeriesQuery
+                spec:
+                  hidden: false
+                  id: 86235ae3-da08-4b67-b0b7-e425f9be8c48
+                  query: (sum(increase(dash0_span_events_total[$baseline]))/$baseline*(30*24*60*60)) OR vector (0.001)
+                  requestId: (sum(increase(dash0_span_events_total[$baseline]))/$baseline*(30*24*60*60)) OR vector (0.001)
+                  seriesNameFormat: Total span events
+    e2091c47-0752-4778-988e-2ea202119cad:
+      kind: Panel
+      spec:
+        display:
+          description: ""
+          name: Synthetic M./30d
+        links: []
+        plugin:
+          kind: GaugeChart
+          spec:
+            calculation: instant
+            dash0Extensions:
+              displayMode: normal
+              hideSeriesName: false
+            format:
+              decimalPlaces: 0
+              enforceMinimumFractionDigits: false
+              shortValues: true
+              signDisplay: auto
+              unit: decimal
+            max: 25000000
+            querySettings: []
+            thresholds:
+              steps: []
+        queries:
+          - kind: TimeSeriesQuery
+            spec:
+              plugin:
+                kind: PrometheusTimeSeriesQuery
+                spec:
+                  hidden: false
+                  id: 6687b937-1820-41fe-8636-ac700d12e6f6
+                  query: clamp_min(sum(increase(dash0_synthetic_check_runs_total[$baseline]))/$baseline*(30*24*60*60),0) OR vector (0)
+                  requestId: clamp_min((sum(increase(dash0_spans_total[$baseline]))+sum(increase(dash0_span_events_total[$baseline])))/$baseline*(30*24*60*60),0) OR vector (0)
+                  seriesNameFormat: API Check Runs
+    e34fdcf3-0b40-40eb-8921-5e83653a8169:
+      kind: Panel
+      spec:
+        display:
+          description: ""
+          name: Tracing/30d
+        links: []
+        plugin:
+          kind: GaugeChart
+          spec:
+            calculation: instant
+            dash0Extensions:
+              displayMode: normal
+              hideSeriesName: false
+            format:
+              decimalPlaces: 0
+              enforceMinimumFractionDigits: false
+              shortValues: true
+              signDisplay: auto
+              unit: decimal
+            max: 25000000
+            querySettings: []
+            thresholds:
+              steps: []
+        queries:
+          - kind: TimeSeriesQuery
+            spec:
+              plugin:
+                kind: PrometheusTimeSeriesQuery
+                spec:
+                  hidden: false
+                  id: 6687b937-1820-41fe-8636-ac700d12e6f6
+                  query: clamp_min((sum(increase(dash0_spans_total[$baseline]))+sum(increase(dash0_span_events_total[$baseline])))/$baseline*(30*24*60*60),0) OR vector (0)
+                  requestId: clamp_min((sum(increase(dash0_spans_total[$baseline]))+sum(increase(dash0_span_events_total[$baseline])))/$baseline*(30*24*60*60),0) OR vector (0)
+                  seriesNameFormat: Spans & Span events
+    ee33cf9a-fc9b-4522-8fae-13ceb13616ec:
+      kind: Panel
+      spec:
+        display:
+          description: ""
+          name: Total web events by website (Top 100)
+        links: []
+        plugin:
+          kind: TimeSeriesTable
+          spec:
+            formats:
+              85418559-df1a-4ef5-a7e7-772bda1f3ab7:
+                enforceMinimumFractionDigits: false
+                shortValues: false
+                signDisplay: auto
+                unit: currency-usd
+        queries:
+          - kind: TimeSeriesQuery
+            spec:
+              plugin:
+                kind: PrometheusTimeSeriesQuery
+                spec:
+                  hidden: false
+                  id: 85418559-df1a-4ef5-a7e7-772bda1f3ab7
+                  query: |-
+                    topk(100,
+                      sum by (service_namespace, service_name) (
+                        increase(dash0_web_events_total[$baseline])
+                      ) /$baseline*(30*24*60*60) / 1000000 * $price_per_1m_logs_spans
+                    ) >0
+                    OR on() vector(0)
+                  requestId: |-
+                    topk(100,
+                      sum by (service_namespace, service_name) (
+                        increase(dash0_span_events_total[$baseline])
+                      )/$baseline*(30*24*60*60) / 1000000 * $price_per_1m_logs_spans
+                    )>0
+                    OR on() vector(0)
+                  seriesNameFormat: Fees by website
+    fabb6e56-287c-4fa6-8a4d-a379f2ecac52:
+      kind: Panel
+      spec:
+        display:
+          description: ""
+          name: Synthetic monitoring fees
+        links: []
+        plugin:
+          kind: Dash0TreeMapChart
+          spec:
+            calculation: last-number
+            format:
+              decimalPlaces: 2
+              enforceMinimumFractionDigits: false
+              shortValues: false
+              signDisplay: auto
+              unit: currency-usd
+            querySettings: []
+            thresholds:
+              steps:
+                - color: "#1f1f22"
+                  value: 0
+            visual:
+              palette:
+                mode: greyScaleDark
+        queries:
+          - kind: TimeSeriesQuery
+            spec:
+              plugin:
+                kind: PrometheusTimeSeriesQuery
+                spec:
+                  hidden: false
+                  id: 2e2ff9c9-8ef0-4867-a395-cca5243fbae2
+                  query: (clamp_min(((sum(increase(dash0_synthetic_check_runs_total[$baseline])))/$baseline*(30*24*60*60))/1e3* $price_per_1k_synthetic_api_check_runs,0) OR vector (0.001))
+                  requestId: (clamp_min(((sum(increase(dash0_spans_total[$baseline]))+sum(increase(dash0_span_events_total[$baseline])))/$baseline*(30*24*60*60))/1e6* $price_per_1m_logs_spans,0) OR vector (0.001))
+                  seriesNameFormat: Synthetic monitoring fees
+  variables:
+    - kind: TextVariable
+      spec:
+        constant: true
+        display:
+          description: ""
+          hidden: true
+          name: Price 1M Logs/Spans/Span events/Web events
+        name: price_per_1m_logs_spans
+        value: "0.60"
+    - kind: TextVariable
+      spec:
+        constant: true
+        display:
+          description: ""
+          hidden: true
+          name: Price 1M Metric Data Points
+        name: price_per_1m_metric_points
+        value: "0.20"
+    - kind: TextVariable
+      spec:
+        constant: true
+        display:
+          description: ""
+          hidden: true
+          name: Price 1K Synthetic API Check Runs
+        name: price_per_1k_synthetic_api_check_runs
+        value: "0.20"
+    - kind: ListVariable
+      spec:
+        allowAllValue: false
+        allowMultiple: false
+        capturingRegexp: ""
+        defaultValues:
+          - 24h
+        display:
+          description: ""
+          hidden: false
+          name: Baseline
+        name: baseline
+        plugin:
+          kind: StaticListVariable
+          spec:
+            values:
+              - id: ff4c5cb4fc48
+                label: 5m
+                value: 5m
+              - id: eebddfa9048f78
+                label: 10min
+                value: 10m
+              - id: 081aa433d65fd8
+                label: 1h
+                value: 1h
+              - id: 2e6203053840c8
+                label: 12h
+                value: 12h
+              - id: c573d98170da98
+                label: 24h
+                value: 24h
+              - id: 82d846c8fe9c
+                label: 3d
+                value: 3d
+        sort: none

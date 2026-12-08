@@ -1,0 +1,53 @@
+apiVersion: operator.dash0.com/v1alpha1
+kind: Dash0SyntheticCheck
+metadata:
+  name: otel-demo
+  description: Requests the OpenTelemetry demo frontend from Frankfurt every minute. Fails on a non-200 response or a response slower than 5s, degraded above 2s.
+  labels:
+    dash0.com/id: 64617368-3073-796e-7468-106e5e6d6e27
+spec:
+  labels: {}
+  annotations: {}
+  enabled: true
+  notifications:
+    channels: []
+  plugin:
+    kind: http
+    spec:
+      assertions:
+        criticalAssertions:
+          - kind: status_code
+            spec:
+              value: "200"
+              operator: is
+          - kind: timing
+            spec:
+              type: response
+              operator: lt
+              value: 5000ms
+        degradedAssertions:
+          - kind: timing
+            spec:
+              type: response
+              operator: lt
+              value: 2000ms
+      request:
+        headers: []
+        method: get
+        queryParameters: []
+        redirects: follow
+        tls:
+          allowInsecure: false
+        tracing:
+          addTracingHeaders: true
+        url: https://otel-demo-synthetics.dash0-demo.com
+  retries:
+    kind: "off"
+    spec: {}
+  schedule:
+    interval: 1m
+    locations:
+      - de-frankfurt
+    strategy: all_locations
+  display:
+    name: OpenTelemetry demo frontend

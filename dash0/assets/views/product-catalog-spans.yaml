@@ -1,0 +1,26 @@
+apiVersion: operator.dash0.com/v1alpha1
+kind: Dash0View
+metadata:
+  annotations: {}
+  labels:
+    dash0.com/id: 544f08e9-d9d6-509a-9e8f-93a7eef10b42
+  name: product-catalog-spans
+spec:
+  display:
+    description: All spans from product-catalog.
+    name: product-catalog - Spans
+  filter:
+    - key: service.name
+      operator: contains
+      value: product-catalog
+  groupBy:
+    - otel.span.name
+  permissions:
+    - actions:
+        - views:read
+        - views:delete
+      role: admin
+    - actions:
+        - views:read
+      role: basic_member
+  type: spans
