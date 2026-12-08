@@ -120,6 +120,12 @@ def load_documents():
                 if directory == "recording-rules" and alerts:
                     errors.append(f"{path}: move the alerting rules to check-rules/")
                     continue
+            if kind(doc) == "SyntheticCheck":
+                # The API rejects other timing operators on write, which `dash0 diff` cannot catch.
+                assertions = ((doc["spec"].get("plugin") or {}).get("spec") or {}).get("assertions") or {}
+                for a in [a for group in assertions.values() for a in group or []]:
+                    if a.get("kind") == "timing" and a.get("spec", {}).get("operator") not in ("lte", "gte"):
+                        errors.append(f"{path}: timing assertions support only lte and gte, not {a['spec'].get('operator')!r}")
             documents.setdefault(directory, []).append((path, doc))
 
     for directory, docs in documents.items():
