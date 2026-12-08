@@ -1,5 +1,13 @@
 # Copyright The OpenTelemetry Authors
 # SPDX-License-Identifier: Apache-2.0
+#
+# Run locally with act; dry_run=true plans, dry_run=false applies and prunes.
+# On Apple silicon keep the native arm64 image: the amd64 dash0 binary segfaults under emulation.
+#   act workflow_dispatch -W .github/workflows/dash0-sync.yml \
+#     --container-daemon-socket - \
+#     -P ubuntu-24.04=catthehacker/ubuntu:act-24.04 \
+#     --input dry_run=true \
+#     -s DASH0_AUTH_TOKEN_OTEL_DEMO_GCP_DEV_EUROPE_WEST4
 name: Sync Dash0 assets to all otel-demo orgs
 
 on:
@@ -29,13 +37,8 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
 
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
-        with:
-          python-version: '3.12'
-
-      - run: python3 -m pip install --quiet PyYAML
-
-      - run: python3 dash0/sync.py validate
+      # pipx installs the dependencies sync.py declares inline (PEP 723).
+      - run: pipx run dash0/sync.py validate
 
   sync:
     name: ${{ matrix.org }}
@@ -97,27 +100,21 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         if: steps.token.outputs.present == 'true'
 
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
-        if: steps.token.outputs.present == 'true'
-        with:
-          python-version: '3.12'
-
-      - if: steps.token.outputs.present == 'true'
-        run: python3 -m pip install --quiet PyYAML
-
       - uses: dash0hq/dash0-cli/.github/actions/setup@0e46422c7ed49d66c6089fca00bf8cc7495dd65f  # v1.22.1
         if: steps.token.outputs.present == 'true'
         with:
           version: 1.22.1
+          # act has no GitHub cache service.
+          cache: ${{ env.ACT && 'false' || 'true' }}
 
       - name: Plan
         if: steps.token.outputs.present == 'true' && env.DRY_RUN == 'true'
         run: |
           echo "## ${{ matrix.org }} (plan)" >> "$GITHUB_STEP_SUMMARY"
-          python3 dash0/sync.py plan
+          pipx run dash0/sync.py plan
 
       - name: Apply
         if: steps.token.outputs.present == 'true' && env.DRY_RUN != 'true'
         run: |
           echo "## ${{ matrix.org }}" >> "$GITHUB_STEP_SUMMARY"
-          python3 dash0/sync.py apply ${{ matrix.prune && '--prune' || '' }}
+          pipx run dash0/sync.py apply ${{ matrix.prune && '--prune' || '' }}

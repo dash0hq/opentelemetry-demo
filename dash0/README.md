@@ -22,13 +22,13 @@ reconciles every OpenTelemetry demo organization with `assets/`:
 
 3. Give it a name and description that make sense in every organization; see
    [`.cursor/BUGBOT.md`](.cursor/BUGBOT.md) for the fields and what review flags.
-4. Run `python3 dash0/sync.py validate` locally.
+4. Run `pipx run dash0/sync.py validate` locally.
 
 Plan against one organization locally:
 
 ```bash
 DASH0_PROFILE=<profile> DASH0_API_URL=<api-url> DASH0_DATASET=default \
-  python3 dash0/sync.py plan
+  pipx run dash0/sync.py plan
 ```
 
 ## Adding an organization
