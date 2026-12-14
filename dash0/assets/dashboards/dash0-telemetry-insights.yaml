@@ -1,0 +1,465 @@
+apiVersion: perses.dev/v1alpha1
+kind: PersesDashboard
+metadata:
+  labels:
+    dash0.com/dataset: default
+    dash0.com/id: f96ad384-a460-4e70-9dd0-3085f1c7f18a
+  name: 5e099b04-da38-4f21-83ac-de9ee9c35401
+spec:
+  display:
+    description: "This dashboard provides some useful insights into the ingest of telemetry, broken down per signal"
+    name: Dash0 - Telemetry Insights
+  duration: 30m
+  layouts:
+    - kind: Grid
+      spec:
+        items:
+          - content:
+              $ref: "#/spec/panels/d90fd66f-83e3-4b8b-852b-a7046fd75e81"
+            height: 13
+            width: 11
+            x: 0
+            "y": 3
+          - content:
+              $ref: "#/spec/panels/6d9f2749-dead-4e9e-82e9-06f953dd04b2"
+            height: 6
+            width: 5
+            x: 11
+            "y": 3
+          - content:
+              $ref: "#/spec/panels/662abdbf-5fda-41fb-b54c-c5ab747965f9"
+            height: 10
+            width: 4
+            x: 11
+            "y": 19
+          - content:
+              $ref: "#/spec/panels/3922eb3d-2f80-45cb-ab27-8c3a04b5ce97"
+            height: 10
+            width: 9
+            x: 15
+            "y": 19
+          - content:
+              $ref: "#/spec/panels/23ee9387-a5ce-4cd5-b2e3-3a2c75bbdb38"
+            height: 7
+            width: 13
+            x: 11
+            "y": 9
+          - content:
+              $ref: "#/spec/panels/2bc6a3c6-51aa-4b5a-8b54-4243aee4243c"
+            height: 10
+            width: 11
+            x: 0
+            "y": 19
+          - content:
+              $ref: "#/spec/panels/dafdaa16-c765-457e-a4f9-8f9ecd20e120"
+            height: 3
+            width: 24
+            x: 0
+            "y": 0
+          - content:
+              $ref: "#/spec/panels/d92f26ad-f1f1-422c-bdde-5cc305181f5c"
+            height: 3
+            width: 24
+            x: 0
+            "y": 16
+          - content:
+              $ref: "#/spec/panels/ac67420b-351f-40f1-8472-6804b54eacc1"
+            height: 3
+            width: 24
+            x: 0
+            "y": 29
+          - content:
+              $ref: "#/spec/panels/3cd13dda-1f2d-4cbd-bf5b-5f5328a6eead"
+            height: 10
+            width: 11
+            x: 0
+            "y": 32
+          - content:
+              $ref: "#/spec/panels/25ee5ec2-fed2-4edf-9bdd-bd73b26db9a2"
+            height: 10
+            width: 13
+            x: 11
+            "y": 32
+          - content:
+              $ref: "#/spec/panels/494ca2b5-9a04-4bbc-8deb-6b97d6e2b3e6"
+            height: 6
+            width: 8
+            x: 16
+            "y": 3
+  panels:
+    23ee9387-a5ce-4cd5-b2e3-3a2c75bbdb38:
+      kind: Panel
+      spec:
+        display:
+          description: ""
+          name: "Top 20: Spans by operation"
+        links: []
+        plugin:
+          kind: TimeSeriesTable
+          spec:
+            format:
+              decimalPlaces: 2
+              enforceMinimumFractionDigits: false
+              shortValues: true
+              signDisplay: auto
+              unit: decimal
+        queries:
+          - kind: TimeSeriesQuery
+            spec:
+              plugin:
+                kind: PrometheusTimeSeriesQuery
+                spec:
+                  query: |-
+                    topk(20, sum by (dash0_resource_name, dash0_operation_name) (
+                      label_replace(
+                        {otel_metric_name="dash0.spans", $resource_name, $resource_type},
+                        "dash0_operation_name", "UNKNOWN", "dash0_operation_name", "^(N/A|)$"
+                      )
+                    ))
+                  seriesNameFormat: "{{ operation_name}}"
+    25ee5ec2-fed2-4edf-9bdd-bd73b26db9a2:
+      kind: Panel
+      spec:
+        display:
+          description: ""
+          name: "Top 20: Metrics by data points"
+        links: []
+        plugin:
+          kind: TimeSeriesTable
+          spec:
+            format:
+              decimalPlaces: 2
+              enforceMinimumFractionDigits: false
+              shortValues: true
+              signDisplay: auto
+              unit: decimal
+        queries:
+          - kind: TimeSeriesQuery
+            spec:
+              plugin:
+                kind: PrometheusTimeSeriesQuery
+                spec:
+                  query: topk(20,sum by (otel_metric_name,otel_metric_type) (increase({otel_metric_name = "dash0.metrics.datapoints",$resource_name,$resource_type}[$__interval])))
+                  seriesNameFormat: "{{k8s_pod_name}}"
+    2bc6a3c6-51aa-4b5a-8b54-4243aee4243c:
+      kind: Panel
+      spec:
+        display:
+          description: ""
+          name: "Top 20: Resources by log count"
+        links: []
+        plugin:
+          kind: TimeSeriesTable
+          spec:
+            format:
+              decimalPlaces: 2
+              enforceMinimumFractionDigits: false
+              shortValues: true
+              signDisplay: auto
+              unit: decimal
+        queries:
+          - kind: TimeSeriesQuery
+            spec:
+              plugin:
+                kind: PrometheusTimeSeriesQuery
+                spec:
+                  query: |-
+                    topk(20, sum by (dash0_resource_name, dash0_resource_type) (
+                      label_replace(
+                        increase({otel_metric_name="dash0.logs", $resource_name, $resource_type}[$__interval]),
+                        "dash0_resource_type", "UNKNOWN", "dash0_resource_type", "^$"
+                      )
+                    ))
+                  seriesNameFormat: "{{k8s_pod_name}}"
+    3922eb3d-2f80-45cb-ab27-8c3a04b5ce97:
+      kind: Panel
+      spec:
+        display:
+          description: ""
+          name: Incoming logs rate (top 20)
+        links: []
+        plugin:
+          kind: TimeSeriesChart
+          spec:
+            dash0Extensions:
+              yAxis:
+                scale: linear
+            legend:
+              mode: list
+              position: top
+              showLegend: true
+            thresholds: {}
+            visual:
+              areaOpacity: 0.55
+              connectNulls: true
+              display: line
+              lineWidth: 1
+              palette:
+                mode: auto
+              pointRadius: 2.5
+              stack: none
+            yAxis:
+              format:
+                decimalPlaces: 2
+                enforceMinimumFractionDigits: false
+                shortValues: true
+                signDisplay: auto
+                unit: /s
+              min: 0
+              show: true
+              showOnlyMaxScale: false
+        queries:
+          - kind: TimeSeriesQuery
+            spec:
+              plugin:
+                kind: PrometheusTimeSeriesQuery
+                spec:
+                  query: |-
+                    topk(20, sum by (dash0_resource_name) (
+                      rate({otel_metric_name="dash0.logs", $resource_name, $resource_type}[$__interval])
+                    ))
+                  seriesNameFormat: "{{ dash0_resource_name }}"
+    3cd13dda-1f2d-4cbd-bf5b-5f5328a6eead:
+      kind: Panel
+      spec:
+        display:
+          description: ""
+          name: "Top 20: Resources by metric data points"
+        links: []
+        plugin:
+          kind: TimeSeriesTable
+          spec:
+            format:
+              decimalPlaces: 2
+              enforceMinimumFractionDigits: false
+              shortValues: true
+              signDisplay: auto
+              unit: decimal
+        queries:
+          - kind: TimeSeriesQuery
+            spec:
+              plugin:
+                kind: PrometheusTimeSeriesQuery
+                spec:
+                  query: |-
+                    topk(20, sum by (dash0_resource_name, dash0_resource_type) (
+                      label_replace(
+                        increase({otel_metric_name="dash0.metrics.datapoints", $resource_name, $resource_type}[$__interval]),
+                        "dash0_resource_type", "UNKNOWN", "dash0_resource_type", "^$"
+                      )
+                    ))
+                  seriesNameFormat: "{{dash0_resource_name}}"
+    494ca2b5-9a04-4bbc-8deb-6b97d6e2b3e6:
+      kind: Panel
+      spec:
+        display:
+          description: ""
+          name: Spans rate by resource type
+        links: []
+        plugin:
+          kind: TimeSeriesChart
+          spec:
+            dash0Extensions:
+              maxTimeSeries: 1000
+              yAxis:
+                scale: linear
+            legend:
+              mode: list
+              position: top
+              showLegend: true
+            thresholds: {}
+            visual:
+              areaOpacity: 0.55
+              connectNulls: true
+              display: line
+              lineWidth: 1
+              palette:
+                mode: auto
+              pointRadius: 2.5
+              stack: none
+            yAxis:
+              format:
+                decimalPlaces: 2
+                enforceMinimumFractionDigits: false
+                shortValues: false
+                signDisplay: auto
+                unit: decimal
+              min: 0
+              show: true
+              showOnlyMaxScale: false
+        queries:
+          - kind: TimeSeriesQuery
+            spec:
+              plugin:
+                kind: PrometheusTimeSeriesQuery
+                spec:
+                  query: |-
+                    sum by (dash0_resource_type) (
+                      (
+                        rate({otel_metric_name="dash0.spans", $resource_name, $resource_type, dash0_resource_type!=""}[$__interval])
+                      )
+                      or
+                      (
+                        label_replace(
+                          rate({otel_metric_name="dash0.spans", $resource_name, $resource_type, dash0_resource_type=""}[$__interval]),
+                          "dash0_resource_type", "UNKNOWN", "dash0_resource_type", "^$"
+                        )
+                      )
+                    )
+                  seriesNameFormat: "{{ dash0_resource_type }}"
+    662abdbf-5fda-41fb-b54c-c5ab747965f9:
+      kind: Panel
+      spec:
+        display:
+          description: ""
+          name: Log count by severity
+        links: []
+        plugin:
+          kind: PieChart
+          spec:
+            calculation: last-number
+            format:
+              decimalPlaces: 2
+              enforceMinimumFractionDigits: false
+              shortValues: true
+              signDisplay: auto
+              unit: decimal
+            thresholds: {}
+        queries:
+          - kind: TimeSeriesQuery
+            spec:
+              plugin:
+                kind: PrometheusTimeSeriesQuery
+                spec:
+                  query: sum by (otel_log_severity_range) (increase({otel_metric_name = "dash0.logs", $resource_name, $resource_type}[$__interval]))
+                  seriesNameFormat: "{{ otel_log_severity_range }}"
+    6d9f2749-dead-4e9e-82e9-06f953dd04b2:
+      kind: Panel
+      spec:
+        display:
+          description: ""
+          name: Spans by resource type
+        links: []
+        plugin:
+          kind: PieChart
+          spec:
+            calculation: last-number
+            format:
+              decimalPlaces: 2
+              enforceMinimumFractionDigits: false
+              shortValues: false
+              signDisplay: auto
+              unit: decimal
+            thresholds: {}
+        queries:
+          - kind: TimeSeriesQuery
+            spec:
+              plugin:
+                kind: PrometheusTimeSeriesQuery
+                spec:
+                  query: |-
+                    sum by (dash0_resource_type) (
+                      (
+                        increase({otel_metric_name="dash0.spans", $resource_name, $resource_type, dash0_resource_type!=""}[$__interval])
+                      )
+                      or
+                      (
+                        label_replace(
+                          increase({otel_metric_name="dash0.spans", $resource_name, $resource_type, dash0_resource_type=""}[$__interval]),
+                          "dash0_resource_type", "UNKNOWN", "dash0_resource_type", "^$"
+                        )
+                      )
+                    )
+                  seriesNameFormat: "{{ dash0_resource_type }}"
+    ac67420b-351f-40f1-8472-6804b54eacc1:
+      kind: Panel
+      spec:
+        display:
+          description: ""
+          name: " "
+        links: []
+        plugin:
+          kind: Markdown
+          spec:
+            text: "# Metrics"
+    d90fd66f-83e3-4b8b-852b-a7046fd75e81:
+      kind: Panel
+      spec:
+        display:
+          description: ""
+          name: "Top 20: Spans count by resource name and type"
+        links: []
+        plugin:
+          kind: TimeSeriesTable
+          spec:
+            format:
+              decimalPlaces: 2
+              enforceMinimumFractionDigits: false
+              shortValues: true
+              signDisplay: auto
+              unit: decimal
+        queries:
+          - kind: TimeSeriesQuery
+            spec:
+              plugin:
+                kind: PrometheusTimeSeriesQuery
+                spec:
+                  query: |-
+                    topk(20, sum by (dash0_resource_name, dash0_resource_type) (
+                      (
+                        increase({otel_metric_name="dash0.spans", $resource_name, $resource_type, dash0_resource_type!=""}[$__interval])
+                      )
+                      or
+                      (
+                        label_replace(
+                          increase({otel_metric_name="dash0.spans", $resource_name, $resource_type, dash0_resource_type=""}[$__interval]),
+                          "dash0_resource_type", "UNKNOWN", "dash0_resource_type", "^$"
+                        )
+                      )
+                    ))
+                  seriesNameFormat: "{{k8s_pod_name}}"
+    d92f26ad-f1f1-422c-bdde-5cc305181f5c:
+      kind: Panel
+      spec:
+        display:
+          description: ""
+          name: " "
+        links: []
+        plugin:
+          kind: Markdown
+          spec:
+            text: "# Logging"
+    dafdaa16-c765-457e-a4f9-8f9ecd20e120:
+      kind: Panel
+      spec:
+        display:
+          description: ""
+          name: " "
+        links: []
+        plugin:
+          kind: Markdown
+          spec:
+            text: "# Tracing"
+  variables:
+    - kind: Dash0FilterVariable
+      spec:
+        attributeKey: dash0_resource_name
+        capturingRegexp: ""
+        display:
+          description: ""
+          hidden: false
+          name: Resource Name
+        name: resource_name
+        operator: is_any
+        values: []
+    - kind: Dash0FilterVariable
+      spec:
+        attributeKey: dash0_resource_type
+        capturingRegexp: ""
+        display:
+          description: ""
+          hidden: false
+          name: Resource Type
+        name: resource_type
+        operator: is_any
+        values: []

@@ -1,0 +1,21 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: http-errors-on-checkout-service
+  labels:
+    dash0.com/id: 3d8bed4f-656e-11ef-ba79-56c9357f3474
+spec:
+  groups:
+    - name: checkout
+      interval: 1m0s
+      rules:
+        - alert: HTTP Errors on Checkout Service
+          expr: sum (increase({otel_metric_name = "dash0.spans", service_name = "checkoutservice", http_response_status_code != "200"}[1m])) > $__threshold
+          for: 0s
+          keep_firing_for: 0s
+          annotations:
+            summary: HTTP Errors on Checkout Service
+            description: HTTP Errors on Checkout Service is higher than 100 / 200 per minute
+            dash0-threshold-critical: "200"
+            dash0-threshold-degraded: "75"
+          labels: {}
