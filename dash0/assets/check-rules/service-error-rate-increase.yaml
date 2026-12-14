@@ -1,0 +1,33 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: error-rate-is-5--10--higher-than-7-days-ago
+  labels:
+    dash0.com/id: 9150eb41-8f50-488d-a395-5e8eeb7543e8
+spec:
+  groups:
+    - name: error-rates-generic
+      interval: 5m0s
+      rules:
+        - alert: Error Rate is 5% / 10 % higher than 7 days ago
+          expr: |
+            clamp_min(
+            (
+              (sum by (service_namespace, service_name) (increase({otel_metric_name="dash0.spans",otel_span_status_code="ERROR"}[5m]))) 
+              /
+              (sum by (service_namespace, service_name) (increase({otel_metric_name="dash0.spans"}[5m])) > 0)
+            )
+            -
+            (
+              (sum by (service_namespace, service_name) (increase({otel_metric_name="dash0.spans", otel_span_status_code="ERROR"}[5m] offset 7d))) 
+              /
+              (sum by (service_namespace, service_name) (increase({otel_metric_name="dash0.spans" }[5m] offset 7d)) > 0)
+            ),0)*100 > $__threshold
+          for: 5m
+          keep_firing_for: 5m
+          annotations:
+            summary: Error Rate for service {{ $labels.service_name }} is 5% higher than 7 days ago. Current value {{ $value }}
+            description: Error Rate for service {{ $labels.service_name }} is 5% higher than 7 days ago. Current value {{ $value }}
+            dash0-threshold-critical: "10"
+            dash0-threshold-degraded: "5"
+          labels: {}

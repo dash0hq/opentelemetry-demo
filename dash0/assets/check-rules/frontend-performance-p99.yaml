@@ -1,0 +1,22 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: frontend-performance-p99
+  labels:
+    dash0.com/id: 2dacd964-6aad-4710-9b77-6a303dbd3e30
+spec:
+  groups:
+    - name: frontend
+      interval: 1m0s
+      rules:
+        - alert: Frontend performance p99
+          expr: histogram_quantile(0.99, sum by(service_namespace, service_name) (rate({otel_metric_name = "dash0.spans.duration", service_name = "frontend", service_namespace = "opentelemetry-demo", dash0_operation_name != ""}[5m]))) * 1000 > $__threshold
+          for: 0s
+          keep_firing_for: 0s
+          annotations:
+            summary: Frontend performance issue
+            description: The performance of the frontend service is degredaded.
+            dash0-threshold-critical: "280"
+            dash0-threshold-degraded: "10"
+          labels:
+            priority: p1
