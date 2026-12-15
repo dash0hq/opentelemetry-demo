@@ -11,7 +11,7 @@
     sync.py plan              diff the definitions and list what prune would delete
     sync.py apply [--prune]   apply the definitions, then delete every asset not in git
 
-Credentials come from DASH0_API_URL, DASH0_AUTH_TOKEN and DASH0_DATASET.
+Credentials come from DASH0_API_URL, DASH0_AUTH_TOKEN and DASH0_DATASET; plan and apply also need DASH0_ORG.
 """
 
 import argparse
@@ -20,7 +20,9 @@ import os
 import pathlib
 import subprocess
 import sys
+import tempfile
 import time
+import uuid
 
 import yaml
 
@@ -150,6 +152,36 @@ def load_documents():
     return documents
 
 
+def scope_check_rule_ids(documents, org):
+    """Check rule IDs are unique across organizations, so each organization gets its own, derived from the one in git."""
+    for _, doc in documents.get("check-rules", []):
+        scoped = str(uuid.uuid5(uuid.NAMESPACE_URL, f"{org}/{upsert_key(doc)}"))
+        if kind(doc) == "CheckRule":
+            doc["id"] = scoped
+        else:
+            labels(doc)["dash0.com/id"] = scoped
+    return documents
+
+
+def org_documents():
+    org = os.environ.get("DASH0_ORG")
+    if not org:
+        sys.exit("DASH0_ORG must name the organization")
+    return scope_check_rule_ids(load_documents(), org)
+
+
+def render(documents, directory):
+    """Write the documents as `dash0 apply -f` reads them, one file per source file."""
+    files = {}
+    for path, doc in (d for docs in documents.values() for d in docs):
+        files.setdefault(path, []).append(doc)
+    for path, docs in files.items():
+        target = pathlib.Path(directory) / path.relative_to(ASSETS)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(yaml.safe_dump_all(docs, sort_keys=False, allow_unicode=True))
+    return directory
+
+
 def dash0(*args, experimental=False, capture=False, ok_codes=(0,)):
     cmd = ["dash0", "--agent-mode=false", "--color", "none"]
     if experimental:
@@ -206,17 +238,19 @@ def cmd_validate(_):
 
 
 def cmd_plan(_):
-    documents = load_documents()
+    documents = org_documents()
     if has_documents(documents):
-        # diff exits 1 when changes are pending, 2 on errors.
-        dash0("diff", "-f", str(ASSETS), experimental=True, ok_codes=(0, 1))
+        with tempfile.TemporaryDirectory() as rendered:
+            # diff exits 1 when changes are pending, 2 on errors.
+            dash0("diff", "-f", render(documents, rendered), experimental=True, ok_codes=(0, 1))
     report_candidates("Would delete", prune_candidates(documents))
 
 
 def cmd_apply(args):
-    documents = load_documents()
+    documents = org_documents()
     if has_documents(documents):
-        dash0("apply", "-f", str(ASSETS))
+        with tempfile.TemporaryDirectory() as rendered:
+            dash0("apply", "-f", render(documents, rendered))
     if not args.prune:
         report_candidates("Prune disabled, would delete", prune_candidates(documents))
         return
