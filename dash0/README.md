@@ -20,8 +20,9 @@ reconciles every OpenTelemetry demo organization with `assets/`:
    | View, synthetic check, PersesDashboard, PrometheusRule | `metadata.labels["dash0.com/id"]` |
    | CheckRule | top-level `id`, and add `kind: CheckRule` (exports omit it) |
 
-   Check rule IDs are unique across organizations, so the sync replaces the
-   ID in git with `uuid5(NAMESPACE_URL, "<org>/<id>")` for each organization.
+   Check rule, synthetic check and view IDs are unique across organizations,
+   so the sync replaces them with `uuid5(NAMESPACE_URL, "<org>/<id>")` for each
+   organization. Synthetic check IDs keep their `dash0synth` prefix.
 
 3. Give it a name and description that make sense in every organization; see
    [`.cursor/BUGBOT.md`](.cursor/BUGBOT.md) for the fields and what review flags.
@@ -39,4 +40,4 @@ DASH0_ORG=<org> DASH0_PROFILE=<profile> DASH0_API_URL=<api-url> DASH0_DATASET=de
 Add a matrix entry with the organization's name, its regional API URL and a
 repository secret holding a static auth token with the configuration
 permission. A token used against another region's host fails with HTTP 421.
-Renaming an entry changes the organization's check rule IDs.
+Renaming an entry changes the organization's asset IDs.
