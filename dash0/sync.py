@@ -152,14 +152,26 @@ def load_documents():
     return documents
 
 
-def scope_check_rule_ids(documents, org):
-    """Check rule IDs are unique across organizations, so each organization gets its own, derived from the one in git."""
-    for _, doc in documents.get("check-rules", []):
-        scoped = str(uuid.uuid5(uuid.NAMESPACE_URL, f"{org}/{upsert_key(doc)}"))
+# Kinds whose IDs are unique across organizations; dashboard IDs are not, and keep the one in git.
+GLOBAL_ID_KINDS = {"CheckRule", "PrometheusRule", "SyntheticCheck", "View"}
+# The API generates synthetic check IDs with this prefix.
+SYNTHETIC_CHECK_ID_PREFIX = b"dash0synth"
+
+
+def scoped_id(org, doc):
+    scoped = uuid.uuid5(uuid.NAMESPACE_URL, f"{org}/{upsert_key(doc)}")
+    if kind(doc) == "SyntheticCheck":
+        scoped = uuid.UUID(bytes=SYNTHETIC_CHECK_ID_PREFIX + scoped.bytes[len(SYNTHETIC_CHECK_ID_PREFIX):])
+    return str(scoped)
+
+
+def scope_ids(documents, org):
+    """Give each organization its own IDs for GLOBAL_ID_KINDS, derived from the ones in git."""
+    for _, doc in (d for docs in documents.values() for d in docs):
         if kind(doc) == "CheckRule":
-            doc["id"] = scoped
-        else:
-            labels(doc)["dash0.com/id"] = scoped
+            doc["id"] = scoped_id(org, doc)
+        elif kind(doc) in GLOBAL_ID_KINDS:
+            labels(doc)["dash0.com/id"] = scoped_id(org, doc)
     return documents
 
 
@@ -167,7 +179,7 @@ def org_documents():
     org = os.environ.get("DASH0_ORG")
     if not org:
         sys.exit("DASH0_ORG must name the organization")
-    return scope_check_rule_ids(load_documents(), org)
+    return scope_ids(load_documents(), org)
 
 
 def render(documents, directory):
