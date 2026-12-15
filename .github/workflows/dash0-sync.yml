@@ -20,6 +20,9 @@ on:
     paths:
       - 'dash0/**'
       - '.github/workflows/dash0-sync.yml'
+  # Daily at 04:00 CET (05:00 CEST), reverting changes made in the UI.
+  schedule:
+    - cron: '0 3 * * *'
   workflow_dispatch:
     inputs:
       dry_run:
