@@ -6,6 +6,7 @@ reconciles every OpenTelemetry demo organization with `assets/`:
 - Pull request: `dash0 diff` per organization, plus the assets prune would delete.
 - Push to `main`: `dash0 apply`, then prune deletes every asset that is not in
   `assets/` in the organizations with `prune: true` in the matrix.
+- Daily at 03:00 UTC: the same as a push to `main`.
 - Manual run: plan by default, apply with `dry_run` unchecked.
 
 ## Adding an asset
