@@ -20,6 +20,9 @@ reconciles every OpenTelemetry demo organization with `assets/`:
    | View, synthetic check, PersesDashboard, PrometheusRule | `metadata.labels["dash0.com/id"]` |
    | CheckRule | top-level `id`, and add `kind: CheckRule` (exports omit it) |
 
+   Check rule IDs are unique across organizations, so the sync replaces the
+   ID in git with `uuid5(NAMESPACE_URL, "<org>/<id>")` for each organization.
+
 3. Give it a name and description that make sense in every organization; see
    [`.cursor/BUGBOT.md`](.cursor/BUGBOT.md) for the fields and what review flags.
 4. Run `pipx run dash0/sync.py validate` locally.
@@ -27,12 +30,13 @@ reconciles every OpenTelemetry demo organization with `assets/`:
 Plan against one organization locally:
 
 ```bash
-DASH0_PROFILE=<profile> DASH0_API_URL=<api-url> DASH0_DATASET=default \
+DASH0_ORG=<org> DASH0_PROFILE=<profile> DASH0_API_URL=<api-url> DASH0_DATASET=default \
   pipx run dash0/sync.py plan
 ```
 
 ## Adding an organization
 
-Add a matrix entry with the organization's regional API URL and a repository
-secret holding a static auth token with the configuration permission. A token
-used against another region's host fails with HTTP 421.
+Add a matrix entry with the organization's name, its regional API URL and a
+repository secret holding a static auth token with the configuration
+permission. A token used against another region's host fails with HTTP 421.
+Renaming an entry changes the organization's check rule IDs.

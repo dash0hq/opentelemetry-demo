@@ -82,6 +82,7 @@ jobs:
             auth_token_secret: DASH0_AUTH_TOKEN_OTEL_DEMO_GCP_EU_PROD
             prune: true
     env:
+      DASH0_ORG: ${{ matrix.org }}
       DASH0_API_URL: ${{ matrix.api_url }}
       DASH0_AUTH_TOKEN: ${{ secrets[matrix.auth_token_secret] }}
       DASH0_DATASET: default
